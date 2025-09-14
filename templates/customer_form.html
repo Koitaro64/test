@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3>{{ '取引先編集' if customer else '取引先新規追加' }}</h3>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="customer_code" class="form-label">取引先コード</label>
+        <input type="text" class="form-control" id="customer_code" name="customer_code" value="{{ customer.customer_code if customer else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="customer_name" class="form-label">取引先名</label>
+        <input type="text" class="form-control" id="customer_name" name="customer_name" value="{{ customer.customer_name if customer else '' }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary">保存</button>
+    <a href="{{ url_for('list_customers') }}" class="btn btn-secondary">キャンセル</a>
+</form>
+{% endblock %}

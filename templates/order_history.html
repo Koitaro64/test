@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3 class="mb-4">受注履歴</h3>
+
+{% if not orders %}
+<div class="alert alert-info" role="alert">
+  まだ受注履歴はありません。
+</div>
+{% else %}
+  {% for order_id, data in orders.items() %}
+  <div class="card mb-3">
+    <div class="card-header">
+      <div class="d-flex justify-content-between">
+        <div>
+          <strong>受注ID:</strong> {{ order_id }}
+        </div>
+        <div>
+          <strong>取引先:</strong> {{ data.customer_name }}
+        </div>
+        <div>
+          <strong>受注日:</strong> {{ data.order_date }}
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <table class="table table-sm mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>商品名</th>
+            <th>単価</th>
+            <th>数量</th>
+            <th>金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in data.details_list %}
+          <tr>
+            <td>{{ item.product_name }}</td>
+            <td>&yen; {{ "{:,}".format(item.price) }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>&yen; {{ "{:,}".format(item.price * item.quantity) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot class="table-light fw-bold">
+            <tr>
+                <td colspan="3" class="text-end">合計金額</td>
+                <td>&yen; {{ "{:,}".format(data.total_amount) }}</td>
+            </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>発注リスト（ステータス：対応待ち）</h3>
+</div>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>発注日</th>
+            <th>商品コード</th>
+            <th>商品名</th>
+            <th>発注先</th>
+            <th>発注数量</th>
+            <th>ステータス</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reorder in reorders %}
+        <tr>
+            <td>{{ reorder.reorder_date }}</td>
+            <td>{{ reorder.product_code }}</td>
+            <td>{{ reorder.product_name }}</td>
+            <td>{{ reorder.supplier_name }}</td>
+            <td>{{ reorder.quantity }}</td>
+            <td><span class="badge bg-warning">{{ reorder.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="text-center">対応待ちの発注はありません。</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

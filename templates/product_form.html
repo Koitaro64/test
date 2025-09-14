@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3>{{ '商品編集' if product else '商品新規追加' }}</h3>
+
+<form method="post">
+    <div class="mb-3">
+        <label for="product_code" class="form-label">商品コード</label>
+        <input type="text" class="form-control" id="product_code" name="product_code" value="{{ product.product_code if product else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="product_name" class="form-label">商品名</label>
+        <input type="text" class="form-control" id="product_name" name="product_name" value="{{ product.product_name if product else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="price" class="form-label">単価</label>
+        <input type="number" class="form-control" id="price" name="price" value="{{ product.price if product else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="stock" class="form-label">在庫数</label>
+        <input type="number" class="form-control" id="stock" name="stock" value="{{ product.stock if product else '' }}" required>
+    </div>
+    <button type="submit" class="btn btn-primary">保存</button>
+    <a href="{{ url_for('list_products') }}" class="btn btn-secondary">キャンセル</a>
+</form>
+{% endblock %}
